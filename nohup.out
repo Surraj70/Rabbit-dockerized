@@ -1,0 +1,121 @@
+time="2026-02-27T20:45:16+05:30" level=warning msg="/Users/suraj/Rabbit/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+#1 [internal] load local bake definitions
+#1 reading from stdin 937B done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 187B done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 160B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/node:20-alpine
+#4 DONE 1.1s
+
+#5 [frontend internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 transferring context: 1.14kB done
+#7 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 transferring context: 3.59kB done
+#8 DONE 0.0s
+
+#9 [backend 1/5] FROM docker.io/library/node:20-alpine@sha256:09e2b3d9726018aecf269bd35325f46bf75046a643a66d28360ec71132750ec8
+#9 resolve docker.io/library/node:20-alpine@sha256:09e2b3d9726018aecf269bd35325f46bf75046a643a66d28360ec71132750ec8 0.0s done
+#9 DONE 0.0s
+
+#10 [backend 4/5] RUN npm install
+#10 CACHED
+
+#11 [backend 3/5] COPY package*.json .
+#11 CACHED
+
+#12 [backend 5/5] COPY . .
+#12 CACHED
+
+#13 [backend 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [frontend 3/5] COPY package*.json .
+#14 CACHED
+
+#15 [frontend 4/5] RUN npm install
+#15 CACHED
+
+#16 [frontend 5/5] COPY . .
+#16 CACHED
+
+#17 [frontend] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:b0b6ec8798b8b087a7f5b2da455ec31689ea28879c9c37fa24a3d5ed990a69e7 done
+#17 exporting config sha256:0eacc632c83d67e6632a74339df56fc470b98368362034db5d25d38610139f12 done
+#17 exporting attestation manifest sha256:d397a1f5921248a0058278f5a171d4f163a2ab3b8983fc99b1e6c3cd223982ad 0.0s done
+#17 exporting manifest list sha256:1cbed4cf3c281fe4586194c3c3db06f3b830f839b6359deb813a39ae0a22c025 done
+#17 naming to docker.io/library/rabbit-frontend:latest done
+#17 unpacking to docker.io/library/rabbit-frontend:latest done
+#17 DONE 0.1s
+
+#18 [backend] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:7a29ee1ae027fd8edb6244e0c6f0849ef382cc2b82a23d746f67d23c4d8e5e27 done
+#18 exporting config sha256:77572fb6656eb81054f52854af30d6c7b0bf5ba5260924eac682dabff94a9ad0 done
+#18 exporting attestation manifest sha256:4c01d55a1c09e2ce79b494d74ff1efb0962a91ffa5aba30e717614d5877e58ea 0.0s done
+#18 exporting manifest list sha256:9052f1299cd97ceb506c6fd7eb3d737b4f75c5ef061a5e01c513fd68d8f5f18f done
+#18 naming to docker.io/library/rabbit-backend:latest done
+#18 unpacking to docker.io/library/rabbit-backend:latest done
+#18 DONE 0.1s
+
+#19 [frontend] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [backend] resolving provenance for metadata file
+#20 DONE 0.0s
+ rabbit-backend  Built
+ rabbit-frontend  Built
+ Container mern_backend  Recreate
+ Container mern_backend  Recreated
+ Container mern_frontend  Recreate
+ Container mern_frontend  Recreated
+Attaching to mern_backend, mern_frontend
+mern_frontend  | 
+mern_frontend  | > frontend@0.0.0 dev
+mern_frontend  | > vite --host
+mern_frontend  | 
+mern_backend   | [dotenv@17.2.0] injecting env (0) from .env (tip: 🔐 encrypt with dotenvx: https://dotenvx.com)
+mern_backend   | [dotenv@17.2.0] injecting env (0) from .env (tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild)
+mern_backend   | MongoDB connection failed:  MongoAPIError: URI option "ap" cannot be specified with no value
+mern_backend   |     at parseOptions (/app/node_modules/mongodb/lib/connection_string.js:230:19)
+mern_backend   |     at new MongoClient (/app/node_modules/mongodb/lib/mongo_client.js:65:61)
+mern_backend   |     at NativeConnection.createClient (/app/node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:343:14)
+mern_backend   |     at NativeConnection.openUri (/app/node_modules/mongoose/lib/connection.js:1071:34)
+mern_backend   |     at Mongoose.connect (/app/node_modules/mongoose/lib/mongoose.js:450:15)
+mern_backend   |     at connectDB (file:///app/config/db.js:5:20)
+mern_backend   |     at file:///app/server.js:20:1
+mern_backend   |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+mern_backend   |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+mern_backend   |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+mern_backend   |   errorLabelSet: Set(0) {}
+mern_backend   | }
+mern_backend   | Server is running on port 3000
+mern_frontend  | 
+mern_frontend  |   VITE v7.0.2  ready in 380 ms
+mern_frontend  | 
+mern_frontend  |   ➜  Local:   http://localhost:5173/
+mern_frontend  |   ➜  Network: http://172.18.0.3:5173/
+Gracefully Stopping... press Ctrl+C again to force
+ Container mern_frontend  Stopping
+ Container mern_frontend  Stopped
+ Container mern_backend  Stopping
+[Kmern_frontend exited with code 143
+ Container mern_backend  Stopped
+

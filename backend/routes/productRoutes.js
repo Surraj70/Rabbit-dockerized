@@ -240,7 +240,7 @@ productRouter.get("/", async (req, res) => {
     res.json(products);
   } catch (error) {
     console.error(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: error.message, stack: error.stack });
   }
 });
 
@@ -257,7 +257,7 @@ productRouter.get("/best-seller", async (req, res) => {
     }
   } catch (error) {
     console.error(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: error.message, stack: error.stack });
   }
 });
 
@@ -271,24 +271,7 @@ productRouter.get("/new-arrivals", async (req, res) => {
     res.json(newArrivals);
   } catch (error) {
     console.error(error);
-    res.status(500).send("Server Error");
-  }
-});
-
-// @route GET /api/products/:id
-// @desc Get a single product by ID
-// @access Public
-productRouter.get("/:id", async (req, res) => {
-  try {
-    const product = await Product.findById(req.params.id);
-    if (product) {
-      res.json(product);
-    } else {
-      res.status(404).json({ message: "Product Not Found" });
-    }
-  } catch (error) {
-    console.error(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: error.message, stack: error.stack });
   }
 });
 
@@ -314,7 +297,24 @@ productRouter.get("/similar/:id", async (req, res) => {
     res.json(similarProducts);
   } catch (error) {
     console.error(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: error.message, stack: error.stack });
+  }
+});
+
+// @route GET /api/products/:id
+// @desc Get a single product by ID
+// @access Public
+productRouter.get("/:id", async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (product) {
+      res.json(product);
+    } else {
+      res.status(404).json({ message: "Product Not Found" });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error.message, stack: error.stack });
   }
 });
 
